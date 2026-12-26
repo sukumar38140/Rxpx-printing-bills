@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Pharmacy bill – RxPx Hospitals</title>
+<title>Pharmacy invoice – RxPx Hospitals</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171A1C'/%3E%3Ccircle cx='16' cy='19' r='5.5' fill='%23F68F01'/%3E%3Ccircle cx='16' cy='7.5' r='2.2' fill='%23F68F01'/%3E%3Ccircle cx='8' cy='11' r='2.2' fill='%23F68F01'/%3E%3Ccircle cx='24' cy='11' r='2.2' fill='%23F68F01'/%3E%3C/svg%3E">
 <style>
 /* ===== RxPx Hospitals billing: colours taken from the bill and the logo ===== */
@@ -115,19 +115,19 @@ select.input{padding-right:30px;background:#fff url("data:image/svg+xml,%3Csvg x
 .item .input{height:44px}
 .item-no{grid-area:no;font-weight:700;font-size:14px;align-self:center}
 .item-no::before{content:attr(data-noun) " "}
-.c-desc{grid-area:desc}.c-qty{grid-area:qty}.c-price{grid-area:price}.c-amount{grid-area:amount}
+.c-code{grid-area:code}.c-desc{grid-area:desc}.c-qty{grid-area:qty}.c-price{grid-area:price}.c-amount{grid-area:amount}
 .item-del{grid-area:del;justify-self:end;align-self:center;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:6px;background:transparent;color:var(--ink-2);cursor:pointer}
 .item-del:hover{background:var(--error-tint);color:var(--error)}
 .item-del:focus-visible{outline:3px solid var(--orange)}
-.items-pharmacy .item{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"no no del" "desc desc desc" "qty price amount"}
-.items-lab .item{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"no del" "desc desc" "amount amount"}
+.items-pharmacy .item{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"no no del" "code code code" "desc desc desc" "qty price amount"}
+.items-lab .item{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"no del" "code code" "desc desc" "qty price" "amount amount"}
 @media (min-width:640px){
   .items-head{display:grid;gap:8px;padding:0 0 6px;border-bottom:1px solid var(--ink);font-size:13px;font-weight:700}
   .items-head .num-h{text-align:right}
-  .items-pharmacy .items-head,.items-pharmacy .item{grid-template-columns:20px minmax(0,1fr) 60px 92px 104px 34px}
-  .items-pharmacy .item{grid-template-areas:"no desc qty price amount del"}
-  .items-lab .items-head,.items-lab .item{grid-template-columns:20px minmax(0,1fr) 132px 34px}
-  .items-lab .item{grid-template-areas:"no desc amount del"}
+  .items-pharmacy .items-head,.items-pharmacy .item{grid-template-columns:20px 52px minmax(0,1fr) 48px 78px 92px 34px}
+  .items-pharmacy .item{grid-template-areas:"no code desc qty price amount del"}
+  .items-lab .items-head,.items-lab .item{grid-template-columns:20px 52px minmax(0,1fr) 48px 78px 92px 34px}
+  .items-lab .item{grid-template-areas:"no code desc qty price amount del"}
   .item{padding:6px 0;align-items:center}
   .cell label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .item-no{color:var(--ink-2);font-weight:600}
@@ -137,10 +137,16 @@ select.input{padding-right:30px;background:#fff url("data:image/svg+xml,%3Csvg x
 .btn-add{width:100%;margin-top:12px;border-style:dashed}
 
 /* ----- Total ----- */
-.total{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);align-items:center;gap:6px 16px}
+.total{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);align-items:center;gap:8px 16px}
 .total-label{font-size:18px;margin:0}
 .total-input{height:56px;font-size:26px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .total .hint,.total .link{grid-column:1/-1;justify-self:end;text-align:right}
+.summary-row{display:contents}
+.summary-row label{align-self:center;margin:0}
+.summary-row .input{height:42px}
+.summary-row.due label{font-weight:700}
+.summary-row.due .input{font-weight:700}
+.amount-words{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:var(--ink-2)}
 .link{border:0;background:none;padding:2px 0;color:var(--ink);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .link:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .privacy{margin:4px 0 18px;font-size:13px;color:var(--ink-2)}
@@ -208,23 +214,23 @@ body.has-overlay{overflow:hidden}
   </header>
 
   <section class="start" id="start" aria-labelledby="startTitle">
-    <h1 id="startTitle">Which bill do you want to make?</h1>
+    <h1 id="startTitle">Which invoice do you want to create?</h1>
     <div class="start-choices">
       <button type="button" class="choice-card" data-start="pharmacy">
         <span class="thumb" id="thumb-pharmacy"></span>
         <span class="choice-name">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="8.25" width="19" height="7.5" rx="3.75" transform="rotate(-45 12 12)"/><path d="M8.7 8.7l6.6 6.6"/></svg>
-          Pharmacy bill
+          Pharmacy invoice
         </span>
-        <span class="choice-sub">Medicines with quantity and price</span>
+        <span class="choice-sub">Itemized medicines with claim details</span>
       </button>
       <button type="button" class="choice-card" data-start="lab">
         <span class="thumb" id="thumb-lab"></span>
         <span class="choice-name">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.3L4.9 18.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.6-2.8L14 9.3V3M7.3 15h9.4"/></svg>
-          Lab bill
+          Investigation invoice
         </span>
-        <span class="choice-sub">Tests with amounts</span>
+        <span class="choice-sub">Tests and procedures with claim details</span>
       </button>
     </div>
   </section>
@@ -234,16 +240,34 @@ body.has-overlay{overflow:hidden}
       <div class="billtype" role="group" aria-label="Bill type">
         <button type="button" class="bt" data-type="pharmacy" aria-pressed="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="8.25" width="19" height="7.5" rx="3.75" transform="rotate(-45 12 12)"/><path d="M8.7 8.7l6.6 6.6"/></svg>
-          <span>Pharmacy bill</span>
+          <span>Pharmacy invoice</span>
         </button>
         <button type="button" class="bt" data-type="lab" aria-pressed="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.3L4.9 18.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.6-2.8L14 9.3V3M7.3 15h9.4"/></svg>
-          <span>Lab bill</span>
+          <span>Investigation invoice</span>
         </button>
       </div>
 
+      <section class="block" aria-labelledby="hHospital">
+        <h2 id="hHospital">Hospital details</h2>
+        <div class="field">
+          <label for="hospitalAddress">Hospital address</label>
+          <input id="hospitalAddress" class="input" data-pdf="Hospital_Address" maxlength="100" autocomplete="off">
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="hospitalPhone">Hospital phone</label>
+            <input id="hospitalPhone" class="input" data-pdf="Hospital_Phone" type="tel" maxlength="20" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="hospitalRegNo">GSTIN / registration number</label>
+            <input id="hospitalRegNo" class="input" data-pdf="Hospital_Reg_No" maxlength="30" autocomplete="off">
+          </div>
+        </div>
+      </section>
+
       <section class="block" aria-labelledby="hPatient">
-        <h2 id="hPatient">Patient</h2>
+        <h2 id="hPatient">Patient &amp; encounter</h2>
         <div class="field">
           <label for="patientName">Patient name</label>
           <input id="patientName" class="input" data-pdf="Patient_Name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next">
@@ -273,10 +297,34 @@ body.has-overlay{overflow:hidden}
           <label for="phone">Phone number</label>
           <input id="phone" class="input" type="tel" data-pdf="Phone_Number" inputmode="tel" autocomplete="off" enterkeyhint="next">
         </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="mrNo">MR number</label>
+            <input id="mrNo" class="input" data-pdf="MR_No" maxlength="24" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="opipNo">OP / IP number</label>
+            <input id="opipNo" class="input" data-pdf="OPIP_No" maxlength="24" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="patientAddress">Patient address</label>
+          <input id="patientAddress" class="input" data-pdf="Patient_Address" maxlength="100" autocomplete="off">
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="doctorName">Treating doctor</label>
+            <input id="doctorName" class="input" data-pdf="Doctor_Name" maxlength="60" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="specialty">Specialty</label>
+            <input id="specialty" class="input" data-pdf="Specialty" maxlength="40" autocomplete="off">
+          </div>
+        </div>
       </section>
 
       <section class="block" aria-labelledby="hBill">
-        <h2 id="hBill">Bill</h2>
+        <h2 id="hBill">Invoice</h2>
         <div class="row-2">
           <div class="field">
             <label for="billNo">Bill number</label>
@@ -290,6 +338,32 @@ body.has-overlay{overflow:hidden}
               <button type="button" id="nowBtn" class="btn btn-side">Now</button>
             </div>
           </div>
+          <div class="field">
+            <label for="paymentMode">Payment mode</label>
+            <input id="paymentMode" class="input" data-pdf="Payment_Mode" maxlength="20" placeholder="Cash / Card / UPI" autocomplete="off">
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="hInsurance">
+        <h2 id="hInsurance">Insurance / claim details</h2>
+        <div class="field">
+          <label for="insurer">Insurer / TPA</label>
+          <input id="insurer" class="input" data-pdf="Insurer" maxlength="60" autocomplete="off">
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="policyNo">Policy number</label>
+            <input id="policyNo" class="input" data-pdf="Policy_No" maxlength="35" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="memberId">Member / card ID</label>
+            <input id="memberId" class="input" data-pdf="Member_ID" maxlength="35" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="claimNo">Claim / pre-authorization number</label>
+          <input id="claimNo" class="input" data-pdf="Claim_No" maxlength="35" autocomplete="off">
         </div>
       </section>
 
@@ -303,23 +377,36 @@ body.has-overlay{overflow:hidden}
         <p class="hint" id="itemsHint"></p>
       </section>
 
-      <section class="block total" aria-label="Total">
+      <section class="block total" aria-label="Invoice summary">
         <label for="total" class="total-label">Total (Rs.)</label>
         <input id="total" class="input total-input" data-pdf="Total_Amount" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+        <div class="summary-row">
+          <label for="discount">Discount (Rs.)</label>
+          <input id="discount" class="input num" data-pdf="Discount_Amount" inputmode="decimal" autocomplete="off" value="0">
+        </div>
+        <div class="summary-row">
+          <label for="paid">Paid amount (Rs.)</label>
+          <input id="paid" class="input num" data-pdf="Paid_Amount" inputmode="decimal" autocomplete="off" value="0">
+        </div>
+        <div class="summary-row due">
+          <label for="due">Due amount (Rs.)</label>
+          <input id="due" class="input num" data-pdf="Due_Amount" readonly>
+        </div>
         <p class="hint" id="totalHint"></p>
         <button type="button" id="autoTotal" class="link" hidden></button>
+        <p class="amount-words" id="amountWords"></p>
       </section>
 
-      <p class="privacy">Works without internet. Nothing you type is uploaded or kept after you close this page. Only the last bill number is remembered on this device.</p>
+      <p class="privacy">Works offline. Bill details stay on this device only until you close the page. Insurance coverage and required supporting documents vary by insurer / TPA.</p>
 
       <div class="actions">
         <p class="status" role="status" aria-live="polite"></p>
         <p class="warn" aria-live="polite"></p>
         <div class="actions-row">
-          <button type="button" class="btn narrow-only" data-act="preview">Preview bill</button>
+          <button type="button" class="btn narrow-only" data-act="preview">Preview invoice</button>
           <button type="button" class="btn wide-only" data-act="open">Open PDF</button>
           <button type="button" class="btn wide-only" data-act="save">Save as PDF</button>
-          <button type="button" class="btn btn-primary" data-act="print">Print bill</button>
+          <button type="button" class="btn btn-primary" data-act="print">Print invoice</button>
         </div>
       </div>
     </main>
@@ -327,7 +414,7 @@ body.has-overlay{overflow:hidden}
     <aside class="desk" aria-label="Bill preview">
       <div class="desk-inner">
         <div class="paper" id="deskPaper"></div>
-        <p class="desk-note">The bill prints exactly like this.</p>
+        <p class="desk-note">The invoice prints exactly like this.</p>
       </div>
     </aside>
   </div>
@@ -344,7 +431,7 @@ body.has-overlay{overflow:hidden}
     <p class="warn" aria-live="polite"></p>
     <div class="actions-row">
       <button type="button" class="btn" data-act="open">Open PDF</button>
-      <button type="button" class="btn btn-primary" data-act="print">Print bill</button>
+      <button type="button" class="btn btn-primary" data-act="print">Print invoice</button>
     </div>
   </div>
 </div>
@@ -358,7 +445,6 @@ body.has-overlay{overflow:hidden}
 <script type="text/plain" id="bg-pharmacy">__BG_PHARMACY__</script>
 <script type="text/plain" id="bg-lab">__BG_LAB__</script>
 <script type="text/plain" id="logo-png">__LOGO__</script>
-
 <!-- pdf-lib 1.17.1, MIT License, Copyright (c) 2019 Andrew Dillon, https://github.com/Hopding/pdf-lib -->
 <script>__PDFLIB__</script>
 
@@ -368,7 +454,6 @@ body.has-overlay{overflow:hidden}
 
   /* ================= Settings ================= */
   var PAGE_W = 595.276, PAGE_H = 841.89;              // A4 page in PDF points
-  var LOGO = __LOGO_BOX__;                              // where the logo sits on the bill (assets/logo.json)
   var TEXT_RGB = [0.090196, 0.098039, 0.109804];      // #171A1C, the bill's own text colour
   var MIN_SIZE = 6.5;                                 // smallest font size before long text is shortened
   var ONE_LINE_SHRINK = 0.5;                          // a description may shrink this much (pt) before it wraps
@@ -377,16 +462,16 @@ body.has-overlay{overflow:hidden}
   var LEADING = 1.15;                                 // line spacing for wrapped descriptions, in ems
   // Values on the same line as a printed label sit on that label's baseline
   // (points above the field's bottom edge). Other values are centred in their field.
-  var LABEL_BASELINE = { Patient_Name: 4, Age: 4, Gender: 4, Phone_Number: 4, Bill_No: 4, Date_Time: 4, Total_Amount: 5 };
-  var ALIGN = { Quantity: "center", Unit_Price: "right", Amount: "right", Total_Amount: "right" };
-  var BOLD = { Total_Amount: true };
+  var LABEL_BASELINE = { Patient_Name: 4, Age: 4, Gender: 4, Phone_Number: 4, Bill_No: 4, Date_Time: 4, Total_Amount: 5, Discount_Amount: 4, Paid_Amount: 4, Due_Amount: 4 };
+  var ALIGN = { Quantity: "center", Unit_Price: "right", Amount: "right", Total_Amount: "right", Discount_Amount: "right", Paid_Amount: "right", Due_Amount: "right" };
+  var BOLD = { Total_Amount: true, Due_Amount: true };
   var BILLS = {
-    pharmacy: { label: "Pharmacy", itemsTitle: "Items", noun: "item", Noun: "Item", placeholder: "e.g. Paracetamol 650 mg tablet", hasQty: true },
-    lab:      { label: "Lab", itemsTitle: "Tests", noun: "test", Noun: "Test", placeholder: "e.g. Complete blood picture (CBP)", hasQty: false }
+    pharmacy: { label: "Pharmacy", itemsTitle: "Medicines / charges", noun: "item", Noun: "Item", placeholder: "e.g. Paracetamol 650 mg tablet", hasQty: true },
+    lab:      { label: "Investigation", itemsTitle: "Tests / procedures", noun: "test", Noun: "Test", placeholder: "e.g. Complete blood picture (CBP)", hasQty: true }
   };
   var STORE_KEY = "rxpx-billing:last-bill-no:";
-  var COLS = { desc: "Description", qty: "Quantity", price: "Unit_Price", amount: "Amount" };
-  var HEAD_LABELS = { Patient_Name: "patient name", Age: "age", Gender: "gender", Phone_Number: "phone number", Bill_No: "bill number", Date_Time: "date and time", Total_Amount: "total" };
+  var COLS = { code: "Code", desc: "Description", qty: "Quantity", price: "Unit_Price", amount: "Amount" };
+  var HEAD_LABELS = { Patient_Name: "patient name", Age: "age", Gender: "gender", Phone_Number: "phone number", Bill_No: "bill number", Date_Time: "date and time", Total_Amount: "total", MR_No: "MR number", OPIP_No: "OP / IP number", Patient_Address: "patient address", Doctor_Name: "doctor name", Specialty: "specialty", Hospital_Address: "hospital address", Hospital_Phone: "hospital phone", Hospital_Reg_No: "hospital registration number", Insurer: "insurer / TPA", Policy_No: "policy number", Member_ID: "member ID", Claim_No: "claim number", Payment_Mode: "payment mode", Discount_Amount: "discount", Paid_Amount: "paid amount", Amount_In_Words: "amount in words" };
 
   /* ================= Small helpers ================= */
   if (!Element.prototype.replaceChildren) {
@@ -442,14 +527,19 @@ body.has-overlay{overflow:hidden}
   }
 
   /* ================= State ================= */
-  function blankItem() { return { desc: "", qty: "", price: "", amount: "", amountAuto: true }; }
-  function hasContent(it) { return !!(it && (String(it.desc).trim() || String(it.qty).trim() || String(it.price).trim() || String(it.amount).trim())); }
+  function blankItem() { return { code: "", desc: "", qty: "", price: "", amount: "", amountAuto: true }; }
+  function hasContent(it) { return !!(it && (String(it.code).trim() || String(it.desc).trim() || String(it.qty).trim() || String(it.price).trim() || String(it.amount).trim())); }
   var state = {
     type: "pharmacy",
-    patient: { name: "", ageNum: "", ageUnit: "Years", gender: "", phone: "" },
-    bill: { no: "", noEdited: false, date: nowLocal() },
+    hospital: { address: "", phone: "", regNo: "" },
+    patient: { name: "", ageNum: "", ageUnit: "Years", gender: "", phone: "", mrNo: "", opipNo: "", address: "", doctor: "", specialty: "" },
+    insurance: { insurer: "", policyNo: "", memberId: "", claimNo: "" },
+    bill: { no: "", noEdited: false, date: nowLocal(), dateEdited: false },
+    paymentMode: "",
     items: { pharmacy: [blankItem()], lab: [blankItem()] },
     totals: { pharmacy: { manual: false, value: "" }, lab: { manual: false, value: "" } },
+    discounts: { pharmacy: "0", lab: "0" },
+    paid: { pharmacy: "0", lab: "0" },
     outputDone: false
   };
   function touched() { state.outputDone = false; }
@@ -473,6 +563,37 @@ body.has-overlay{overflow:hidden}
     if (t.manual) return money(t.value);
     var c = calcTotal(type);
     return c === null ? "" : fmt(c);
+  }
+  function summaryAmount(value) {
+    var text = String(value == null ? "" : value).trim();
+    if (!text) return 0;
+    var n = parseNum(text);
+    return isFinite(n) && n >= 0 ? n : null;
+  }
+  var SMALL_NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+  var TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+  function twoDigits(n) {
+    if (n < 20) return SMALL_NUMBERS[n];
+    return TENS[Math.floor(n / 10)] + (n % 10 ? " " + SMALL_NUMBERS[n % 10] : "");
+  }
+  function underThousand(n) {
+    var words = [];
+    if (n >= 100) { words.push(SMALL_NUMBERS[Math.floor(n / 100)], "hundred"); n %= 100; }
+    if (n) words.push(twoDigits(n));
+    return words.join(" ");
+  }
+  function amountWords(value) {
+    if (!isFinite(value) || value < 0 || value > 999999999) return "";
+    var n = Math.round(value * 100) / 100, rupees = Math.floor(n), paise = Math.round((n - rupees) * 100);
+    var parts = [], groups = [[10000000, "crore"], [100000, "lakh"], [1000, "thousand"]];
+    groups.forEach(function (g) {
+      var count = Math.floor(rupees / g[0]);
+      if (count) { parts.push(underThousand(count), g[1]); rupees %= g[0]; }
+    });
+    if (rupees) parts.push(underThousand(rupees));
+    if (!parts.length) parts.push("zero");
+    var result = "Rupees " + parts.join(" ") + (paise ? " and " + underThousand(paise) + " paise" : "") + " only";
+    return result.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
   }
 
   /* ================= Bill templates (read from your PDFs) ================= */
@@ -585,21 +706,29 @@ body.has-overlay{overflow:hidden}
       return k;
     });
   }
-  function labAmountBox(type, n) {
-    var F = T[type].fields, d = F["Item_" + n + "_Description"], t = F.Total_Amount;
-    var right = t ? t.x + t.w : d.x + d.w;
-    return { x: d.x, y: d.y, w: right - d.x, h: d.h, size: d.size };
-  }
   function billValues(type) {
-    var p = state.patient, b = state.bill, rows = [];
+    var p = state.patient, h = state.hospital, ins = state.insurance, b = state.bill, rows = [];
     state.items[type].forEach(function (it, idx) {
       if (!hasContent(it)) return;
-      rows.push({ idx: idx, Description: clean(it.desc), Quantity: clean(it.qty), Unit_Price: clean(money(it.price)), Amount: clean(money(it.amount)) });
+      rows.push({ idx: idx, Code: clean(it.code), Description: clean(it.desc), Quantity: clean(it.qty), Unit_Price: clean(money(it.price)), Amount: clean(money(it.amount)) });
     });
+    var total = totalText(type), totalNumber = parseNum(total), discount = summaryAmount(state.discounts[type]), paid = summaryAmount(state.paid[type]);
+    var payable = isFinite(totalNumber) && discount !== null ? Math.max(0, totalNumber - discount) : NaN;
+    var due = isFinite(payable) && paid !== null ? Math.max(0, payable - paid) : NaN;
     return {
-      head: { Patient_Name: clean(p.name), Age: clean(ageText()), Gender: clean(p.gender), Phone_Number: clean(p.phone), Bill_No: clean(b.no), Date_Time: clean(dateText(b.date)) },
+      head: {
+        Hospital_Address: clean(h.address), Hospital_Phone: clean(h.phone), Hospital_Reg_No: clean(h.regNo),
+        Patient_Name: clean(p.name), Age: clean(ageText()), Gender: clean(p.gender), Phone_Number: clean(p.phone),
+        MR_No: clean(p.mrNo), OPIP_No: clean(p.opipNo), Patient_Address: clean(p.address), Doctor_Name: clean(p.doctor), Specialty: clean(p.specialty),
+        Bill_No: clean(b.no), Date_Time: clean(dateText(b.date)), Payment_Mode: clean(state.paymentMode),
+        Insurer: clean(ins.insurer), Policy_No: clean(ins.policyNo), Member_ID: clean(ins.memberId), Claim_No: clean(ins.claimNo)
+      },
       rows: rows,
-      total: clean(totalText(type))
+      total: clean(total),
+      discount: clean(money(state.discounts[type])),
+      paid: clean(money(state.paid[type])),
+      due: isFinite(due) ? clean(fmt(due)) : "",
+      amountWords: isFinite(payable) ? clean(amountWords(payable)) : ""
     };
   }
   function layoutBill(type) {
@@ -609,22 +738,18 @@ body.has-overlay{overflow:hidden}
       if (v.head[name] && F[name]) add(place(name, F[name], v.head[name], { src: name }));
     });
     v.rows.slice(0, T[type].rows).forEach(function (row, i) {
-      var n = i + 1, d = F["Item_" + n + "_Description"];
-      if (type === "lab") {
-        var maxW = d.w;
-        if (row.Amount) {
-          var a = add(place("Item_" + n + "_Amount", labAmountBox(type, n), row.Amount, { align: "right", src: row.idx }))[0];
-          maxW = Math.max(30, a.x - 14 - d.x);
-        }
-        if (row.Description) add(place("Item_" + n + "_Description", d, row.Description, { maxW: maxW, lines: DESC_LINES, src: row.idx }));
-      } else {
-        ["Description", "Quantity", "Unit_Price", "Amount"].forEach(function (col) {
-          var box = F["Item_" + n + "_" + col];
-          if (box && row[col]) add(place("Item_" + n + "_" + col, box, row[col], { lines: col === "Description" ? DESC_LINES : 1, src: row.idx }));
-        });
-      }
+      var n = i + 1;
+      ["Code", "Description", "Quantity", "Unit_Price", "Amount"].forEach(function (col) {
+        var box = F["Item_" + n + "_" + col];
+        if (box && row[col]) add(place("Item_" + n + "_" + col, box, row[col], { lines: col === "Description" ? DESC_LINES : 1, src: row.idx }));
+      });
+    });
+    ["Discount_Amount", "Paid_Amount", "Due_Amount"].forEach(function (name) {
+      var value = name === "Discount_Amount" ? v.discount : name === "Paid_Amount" ? v.paid : v.due;
+      if (value && F[name]) add(place(name, F[name], value, { src: name }));
     });
     if (v.total && F.Total_Amount) add(place("Total_Amount", F.Total_Amount, v.total, { src: "Total_Amount" }));
+    if (v.amountWords && F.Amount_In_Words) add(place("Amount_In_Words", F.Amount_In_Words, v.amountWords, { src: "Amount_In_Words" }));
     return { ink: ink, cut: ink.filter(function (k) { return k.cut; }) };
   }
 
@@ -634,10 +759,8 @@ body.has-overlay{overflow:hidden}
     var root = svgEl("svg", { "class": "sheet", viewBox: "0 0 " + PAGE_W + " " + PAGE_H, "aria-hidden": "true", focusable: "false" });
     root.append(svgEl("rect", { width: PAGE_W, height: PAGE_H, fill: "#fff" }));
     var bg = svgEl("image", { x: 0, y: 0, width: PAGE_W, height: PAGE_H, preserveAspectRatio: "none" });
-    var logo = svgEl("image", { x: LOGO.x, y: LOGO.y, width: LOGO.w, height: LOGO.h, preserveAspectRatio: "none" });
-    setHref(logo, LOGO_URI);
     var ink = svgEl("g", { "class": "ink" });
-    root.append(bg, logo, ink);
+    root.append(bg, ink);
     var hl = null;
     if (withHighlight) { hl = svgEl("g", { "class": "hl" }); root.append(hl); }
     return { root: root, bg: bg, ink: ink, hl: hl };
@@ -671,11 +794,6 @@ body.has-overlay{overflow:hidden}
     if (!row || !node.dataset.col) return null;
     var n = printedRow(+row.dataset.row);
     if (n > T[state.type].rows) return null;
-    var d = F["Item_" + n + "_Description"];
-    if (state.type === "lab" && node.dataset.col === "amount") {
-      var t = F.Total_Amount;
-      return t ? { x: t.x, y: d.y, w: t.w, h: d.h } : d;
-    }
     return F["Item_" + n + "_" + COLS[node.dataset.col]] || null;
   }
   function drawHighlight() {
@@ -695,6 +813,8 @@ body.has-overlay{overflow:hidden}
     $$(".is-long").forEach(function (n) { n.classList.remove("is-long"); });
     var msgs = [];
     if (badChars.size) msgs.push("These characters can't be printed and will show as ?: " + Array.from(badChars).join(" ") + ". Please use English letters and numbers.");
+    if (summaryAmount(state.discounts[state.type]) === null) msgs.push("Discount must be a non-negative amount.");
+    if (summaryAmount(state.paid[state.type]) === null) msgs.push("Paid amount must be a non-negative amount.");
     if (cut.length) {
       var names = cut.map(function (k) {
         if (typeof k.src === "string") { markLong($('#formCol [data-pdf="' + k.src + '"]:not([type=radio])')); return HEAD_LABELS[k.src] || k.src; }
@@ -735,13 +855,29 @@ body.has-overlay{overflow:hidden}
     $("#billNoHint").textContent = !state.bill.noEdited && last && state.bill.no ? "Next number after " + last + "." : "";
   }
   function syncInputs() {
+    $("#hospitalAddress").value = state.hospital.address;
+    $("#hospitalPhone").value = state.hospital.phone;
+    $("#hospitalRegNo").value = state.hospital.regNo;
     $("#patientName").value = state.patient.name;
     $("#ageNum").value = state.patient.ageNum;
     $("#ageUnit").value = state.patient.ageUnit;
     $$('input[name="gender"]').forEach(function (r) { r.checked = r.value === state.patient.gender; });
     $("#phone").value = state.patient.phone;
+    $("#mrNo").value = state.patient.mrNo;
+    $("#opipNo").value = state.patient.opipNo;
+    $("#patientAddress").value = state.patient.address;
+    $("#doctorName").value = state.patient.doctor;
+    $("#specialty").value = state.patient.specialty;
+    $("#insurer").value = state.insurance.insurer;
+    $("#policyNo").value = state.insurance.policyNo;
+    $("#memberId").value = state.insurance.memberId;
+    $("#claimNo").value = state.insurance.claimNo;
     $("#billNo").value = state.bill.no;
     $("#billDate").value = state.bill.date;
+    $("#paymentMode").value = state.paymentMode;
+    $("#total").value = totalText(state.type);
+    $("#discount").value = state.discounts[state.type];
+    $("#paid").value = state.paid[state.type];
     refreshBillNoHint();
   }
   function refreshTotal() {
@@ -751,6 +887,11 @@ body.has-overlay{overflow:hidden}
     btn.hidden = !(t.manual && c !== null);
     if (!btn.hidden) btn.textContent = "Use the calculated total: " + fmt(c);
     $("#totalHint").textContent = t.manual ? "You typed this total." : c === null ? "Fills in when you add amounts, or type it." : "Adds up the amounts automatically.";
+    var total = parseNum(totalText(state.type)), discount = summaryAmount(state.discounts[state.type]), paid = summaryAmount(state.paid[state.type]);
+    var due = isFinite(total) && discount !== null && paid !== null ? Math.max(0, total - discount - paid) : NaN;
+    $("#due").value = isFinite(due) ? fmt(due) : "";
+    var payable = isFinite(total) && discount !== null ? Math.max(0, total - discount) : NaN;
+    $("#amountWords").textContent = isFinite(payable) ? "Amount in words: " + amountWords(payable) : "";
   }
 
   function xIcon() {
@@ -769,10 +910,11 @@ body.has-overlay{overflow:hidden}
     }
     var row = el("div", { "class": "item", "data-row": i });
     row.append(el("span", { "class": "item-no", "data-noun": cfg.Noun }, String(i + 1)));
+    row.append(cell("code", "Code", it.code, { maxlength: 16, autocapitalize: "characters" }));
     row.append(cell("desc", "Description", it.desc, { placeholder: cfg.placeholder, maxlength: descMax, autocapitalize: "sentences" }));
     if (cfg.hasQty) {
       row.append(cell("qty", "Qty", it.qty, { inputmode: "decimal", maxlength: 10 }, true));
-      row.append(cell("price", "Unit price", it.price, { inputmode: "decimal", maxlength: 12 }, true));
+      row.append(cell("price", "Rate", it.price, { inputmode: "decimal", maxlength: 12 }, true));
     }
     row.append(cell("amount", cfg.hasQty ? "Amount" : "Amount (optional)", it.amount, { inputmode: "decimal", maxlength: 14 }, true));
     row.append(el("button", { type: "button", "class": "item-del", "aria-label": "Remove " + cfg.noun + " " + (i + 1) }, xIcon()));
@@ -782,18 +924,22 @@ body.has-overlay{overflow:hidden}
     var type = state.type, cfg = BILLS[type], list = state.items[type], max = T[type].rows;
     $("#hItems").textContent = cfg.itemsTitle;
     $("#items").className = "items items-" + type;
-    var head = cfg.hasQty
-      ? [el("span"), el("span", {}, "Description / particulars"), el("span", { "class": "num-h" }, "Qty"), el("span", { "class": "num-h" }, "Unit price"), el("span", { "class": "num-h" }, "Amount (Rs.)"), el("span")]
-      : [el("span"), el("span", {}, "Description / particulars"), el("span", { "class": "num-h" }, "Amount (Rs.)"), el("span")];
+    var head = [
+      el("span"),
+      el("span", {}, "Code"),
+      el("span", {}, "Description / particulars"),
+      el("span", { "class": "num-h" }, "Qty"),
+      el("span", { "class": "num-h" }, "Rate (Rs.)"),
+      el("span", { "class": "num-h" }, "Amount (Rs.)"),
+      el("span")
+    ];
     $("#itemsHead").replaceChildren.apply($("#itemsHead"), head);
     $("#rows").replaceChildren.apply($("#rows"), list.map(rowEl));
     var add = $("#addRow");
     add.disabled = list.length >= max;
     add.textContent = list.length >= max ? "All " + max + " rows on the bill are used" : "Add " + cfg.noun;
     $("#rowCount").textContent = list.length + " of " + max + " rows";
-    $("#itemsHint").textContent = cfg.hasQty
-      ? "Amount fills in from quantity × unit price. You can also type it."
-      : "Amounts are optional. If you add them, they print at the right and the total adds them up.";
+    $("#itemsHint").textContent = "Amount fills in from quantity × rate. You can also type an amount directly.";
   }
   function addRow(focus) {
     var list = state.items[state.type];
@@ -827,8 +973,8 @@ body.has-overlay{overflow:hidden}
     $$(".bt").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.type === type)); });
     [screenSheet, printSheet].forEach(function (sh) { setHref(sh.bg, T[type].bg); });
     if (!state.bill.noEdited) { state.bill.no = suggestBillNo(type); $("#billNo").value = state.bill.no; }
-    refreshBillNoHint(); applyLimits(); renderItems(); render();
-    document.title = BILLS[type].label + " bill – RxPx Hospitals";
+    syncInputs(); refreshBillNoHint(); applyLimits(); renderItems(); render();
+    document.title = BILLS[type].label + " invoice – RxPx Hospitals";
   }
 
   /* ================= Messages ================= */
@@ -865,9 +1011,30 @@ body.has-overlay{overflow:hidden}
       closePreview(); $("#patientName").focus();
       return false;
     }
-    if (!state.items[state.type].some(hasContent)) {
+    var lines = state.items[state.type].filter(hasContent);
+    if (!lines.length) {
       say("Add at least one " + BILLS[state.type].noun + " first.", "error");
       closePreview(); $('.item [data-col="desc"]').focus();
+      return false;
+    }
+    if (lines.some(function (it) {
+      var amount = parseNum(it.amount), qty = String(it.qty).trim(), rate = String(it.price).trim();
+      var quantityRateInvalid = (qty || rate) && (!qty || !rate || !isFinite(parseNum(qty)) || parseNum(qty) < 0 || !isFinite(parseNum(rate)) || parseNum(rate) < 0);
+      return !it.desc.trim() || !String(it.amount).trim() || !isFinite(amount) || amount < 0 || quantityRateInvalid;
+    })) {
+      say("Enter a description and valid non-negative amounts for every line item; quantity and rate must be provided together.", "error");
+      closePreview(); $('.item [data-col="desc"]').focus();
+      return false;
+    }
+    if (summaryAmount(state.discounts[state.type]) === null || summaryAmount(state.paid[state.type]) === null) {
+      say("Discount and paid amount must be non-negative numbers.", "error");
+      closePreview(); $("#discount").focus();
+      return false;
+    }
+    var enteredTotal = String(totalText(state.type)).trim(), parsedTotal = parseNum(enteredTotal);
+    if (enteredTotal && (!isFinite(parsedTotal) || parsedTotal < 0)) {
+      say("Enter a valid non-negative invoice total.", "error");
+      closePreview(); $("#total").focus();
       return false;
     }
     return true;
@@ -888,9 +1055,8 @@ body.has-overlay{overflow:hidden}
     return ["RxPx", BILLS[state.type].label, "Bill", part(state.bill.no), part(state.patient.name)].filter(Boolean).join("-") + ".pdf";
   }
   async function buildPdf(type) {
-    // Copy the bill page into a fresh PDF. Re-saving your PDF directly breaks it
-    // (it was edited after creation and pdf-lib mis-writes that history), and the
-    // fill-in boxes are dropped because a printed bill is final.
+    // Copy the blank page without its interactive field widgets, then print values
+    // into the copy so the saved invoice is final and cannot be edited as a form.
     var src = await PDFLib.PDFDocument.load(T[type].bytes);
     src.getPage(0).node.delete(PDFLib.PDFName.of("Annots"));
     var doc = await PDFLib.PDFDocument.create();
@@ -972,18 +1138,26 @@ body.has-overlay{overflow:hidden}
     $("#patientName").focus();
   }
   function hasData() {
-    var p = state.patient;
-    return !!(p.name.trim() || p.ageNum || p.gender || p.phone.trim() || state.items.pharmacy.some(hasContent) || state.items.lab.some(hasContent));
+    var p = state.patient, h = state.hospital, ins = state.insurance;
+    var billData = ["pharmacy", "lab"].some(function (type) {
+      return state.items[type].some(hasContent) || state.totals[type].manual || state.discounts[type] !== "0" || state.paid[type] !== "0";
+    });
+    return !!(h.address || h.phone || h.regNo || p.name.trim() || p.ageNum || p.gender || p.phone.trim() || p.mrNo || p.opipNo || p.address || p.doctor || p.specialty || ins.insurer || ins.policyNo || ins.memberId || ins.claimNo || state.paymentMode || state.bill.noEdited || state.bill.dateEdited || billData);
   }
   function newBill() {
     if (hasData() && !state.outputDone && !window.confirm("Start a new bill? The details on this bill will be cleared.")) return;
-    state.patient = { name: "", ageNum: "", ageUnit: "Years", gender: "", phone: "" };
+    state.hospital = { address: "", phone: "", regNo: "" };
+    state.patient = { name: "", ageNum: "", ageUnit: "Years", gender: "", phone: "", mrNo: "", opipNo: "", address: "", doctor: "", specialty: "" };
+    state.insurance = { insurer: "", policyNo: "", memberId: "", claimNo: "" };
+    state.paymentMode = "";
     state.items = { pharmacy: [blankItem()], lab: [blankItem()] };
     state.totals = { pharmacy: { manual: false, value: "" }, lab: { manual: false, value: "" } };
-    state.bill = { no: suggestBillNo(state.type), noEdited: false, date: nowLocal() };
+    state.discounts = { pharmacy: "0", lab: "0" };
+    state.paid = { pharmacy: "0", lab: "0" };
+    state.bill = { no: suggestBillNo(state.type), noEdited: false, date: nowLocal(), dateEdited: false };
     state.outputDone = false;
     syncInputs(); renderItems(); render();
-    say("New bill started.", "ok");
+    say("New invoice started.", "ok");
     $("#patientName").focus();
   }
 
@@ -992,10 +1166,23 @@ body.has-overlay{overflow:hidden}
     $(sel).addEventListener("input", function (e) { fn(e.target.value); touched(); render(); });
   }
   function wire() {
+    bind("#hospitalAddress", function (v) { state.hospital.address = v; });
+    bind("#hospitalPhone", function (v) { state.hospital.phone = v; });
+    bind("#hospitalRegNo", function (v) { state.hospital.regNo = v; });
     bind("#patientName", function (v) { state.patient.name = v; });
     bind("#phone", function (v) { state.patient.phone = v; });
+    bind("#mrNo", function (v) { state.patient.mrNo = v; });
+    bind("#opipNo", function (v) { state.patient.opipNo = v; });
+    bind("#patientAddress", function (v) { state.patient.address = v; });
+    bind("#doctorName", function (v) { state.patient.doctor = v; });
+    bind("#specialty", function (v) { state.patient.specialty = v; });
+    bind("#insurer", function (v) { state.insurance.insurer = v; });
+    bind("#policyNo", function (v) { state.insurance.policyNo = v; });
+    bind("#memberId", function (v) { state.insurance.memberId = v; });
+    bind("#claimNo", function (v) { state.insurance.claimNo = v; });
+    bind("#paymentMode", function (v) { state.paymentMode = v; });
     bind("#billNo", function (v) { state.bill.no = v; state.bill.noEdited = true; refreshBillNoHint(); });
-    bind("#billDate", function (v) { state.bill.date = v; });
+    bind("#billDate", function (v) { state.bill.date = v; state.bill.dateEdited = true; });
     $("#ageNum").addEventListener("input", function (e) {
       var v = e.target.value.replace(/\D/g, "").slice(0, 3);
       if (v !== e.target.value) e.target.value = v;
@@ -1005,7 +1192,7 @@ body.has-overlay{overflow:hidden}
     $$('input[name="gender"]').forEach(function (r) {
       r.addEventListener("change", function (e) { if (e.target.checked) { state.patient.gender = e.target.value; touched(); render(); } });
     });
-    $("#nowBtn").addEventListener("click", function () { state.bill.date = nowLocal(); $("#billDate").value = state.bill.date; touched(); render(); });
+    $("#nowBtn").addEventListener("click", function () { state.bill.date = nowLocal(); state.bill.dateEdited = true; $("#billDate").value = state.bill.date; touched(); render(); });
 
     $("#rows").addEventListener("input", function (e) {
       var input = e.target, row = input.closest(".item");
@@ -1028,6 +1215,8 @@ body.has-overlay{overflow:hidden}
       touched(); render();
     });
     $("#total").addEventListener("blur", refreshTotal);
+    bind("#discount", function (v) { state.discounts[state.type] = v; });
+    bind("#paid", function (v) { state.paid[state.type] = v; });
     $("#autoTotal").addEventListener("click", function () {
       var t = state.totals[state.type]; t.manual = false; t.value = "";
       render(); $("#total").focus();

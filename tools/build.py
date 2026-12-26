@@ -1,10 +1,10 @@
 """Build index.html: the billing page with everything it needs inside one file.
 
-Puts the two bill PDFs (templates/), the preview drawings and logo (assets/) and
+Puts the two invoice PDFs (templates/), the preview drawings and logo (assets/) and
 the pdf-lib library (node_modules/) into src/app.html, so the page works offline
 and can be opened straight from disk or uploaded to any web host.
 
-Run `npm install` once first. Run tools/make_assets.py before this if a template PDF changed.
+Run `npm install` once first. Regenerate the PDFs and preview assets before this if a layout changed.
 """
 import base64
 import re
@@ -32,7 +32,6 @@ def main() -> None:
         "__BG_PHARMACY__": (ROOT / "assets" / "pharmacy_bg.svg").read_text(encoding="utf-8"),
         "__BG_LAB__": (ROOT / "assets" / "lab_bg.svg").read_text(encoding="utf-8"),
         "__LOGO__": b64(ROOT / "assets" / "logo.png"),
-        "__LOGO_BOX__": (ROOT / "assets" / "logo.json").read_text(encoding="utf-8").strip(),
         "__PDFLIB__": pdflib,
     }
     for key, value in parts.items():
