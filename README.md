@@ -23,6 +23,7 @@ Only the hospital details are pre-filled. Other fields and item rows in the bill
 | `templates/` | The two patient bill PDFs |
 | `assets/` | Drawings of the blank bills and the logo, used for the preview and printing |
 | `tools/` | Scripts that remake `assets/` and build `index.html` |
+| `tools/hospital_defaults.json` | Default hospital address, GSTIN and drug licences shared by the app and PDFs |
 
 ## How it works
 
@@ -34,6 +35,7 @@ Only the hospital details are pre-filled. Other fields and item rows in the bill
 ## Change a bill
 
 Edit `tools/make_templates.py` to change the bill layout, then regenerate the PDFs and preview assets:
+Edit `tools/hospital_defaults.json` to change the default hospital details.
 
 ```
 npm install                      # gets pdf-lib

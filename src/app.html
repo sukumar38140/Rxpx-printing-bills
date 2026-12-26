@@ -475,6 +475,7 @@ body.has-overlay{overflow:hidden}
     pharmacy: { label: "Pharmacy", itemsTitle: "Medicines / charges", noun: "item", Noun: "Item", placeholder: "e.g. Paracetamol 650 mg tablet", hasQty: true },
     lab:      { label: "Investigation", itemsTitle: "Tests / procedures", noun: "test", Noun: "Test", placeholder: "e.g. Complete blood picture (CBP)", hasQty: true }
   };
+  var HOSPITAL_DEFAULTS = __HOSPITAL_DEFAULTS__;
   var COLS = { code: "Code", desc: "Description", qty: "Quantity", price: "Unit_Price", amount: "Amount" };
   var HEAD_LABELS = { Patient_Name: "patient name", Age: "age", Gender: "gender", Phone_Number: "phone number", Bill_No: "bill number", Date_Time: "date and time", Total_Amount: "total", MR_No: "MR number", OPIP_No: "OP / IP number", Patient_Address: "patient address", Doctor_Name: "doctor name", Specialty: "specialty", Hospital_Address: "hospital address", Hospital_GSTIN: "hospital GSTIN", Hospital_Drug_Licenses: "hospital drug license numbers", Insurer: "insurer / TPA", Policy_No: "policy number", Member_ID: "member ID", Claim_No: "claim number", Payment_Mode: "payment mode", Discount_Amount: "discount", Paid_Amount: "paid amount", Amount_In_Words: "amount in words" };
 
@@ -539,10 +540,10 @@ body.has-overlay{overflow:hidden}
   var state = {
     type: "pharmacy",
     hospital: {
-      address: "4-11-80-1, Ambakpalli Road, near Old Bus Stand (beside HDFC Bank), Bakarapuram, Islampuram, Pulivendula, AP 516390",
-      gstin: "37CCEPB0323D1ZF",
-      drugLicense1: "RLF21AP2025003689",
-      drugLicense2: "RLF20AP2025003695"
+      address: HOSPITAL_DEFAULTS.address,
+      gstin: HOSPITAL_DEFAULTS.gstin,
+      drugLicense1: HOSPITAL_DEFAULTS.drugLicense1,
+      drugLicense2: HOSPITAL_DEFAULTS.drugLicense2
     },
     patient: { name: "", ageNum: "", ageUnit: "Years", gender: "", phone: "", mrNo: "", opipNo: "", address: "", doctor: "", specialty: "" },
     insurance: { insurer: "", policyNo: "", memberId: "", claimNo: "" },

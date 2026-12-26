@@ -4,15 +4,17 @@ Run this before `tools/make_assets.py` after changing the bill layout.
 Needs ReportLab.
 """
 from pathlib import Path
+import json
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.utils import ImageReader
+from reportlab.lib.utils import ImageReader, simpleSplit
 from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "templates"
 LOGO = ROOT / "assets" / "logo.png"
+HOSPITAL_DEFAULTS = json.loads((ROOT / "tools" / "hospital_defaults.json").read_text(encoding="utf-8"))
 PAGE_W, PAGE_H = A4
 ORANGE = colors.HexColor("#F68F01")
 INK = colors.HexColor("#242B31")
@@ -73,11 +75,23 @@ def make_bill(filename, title, type_label, accent):
     pdf.drawImage(logo, 36, 776, iw * scale, ih * scale, mask="auto")
 
     label(pdf, "Address:", 165, 804, 8.5, True, MUTED)
-    field(pdf, "Hospital_Address", 207, 791, 352, 22, 9, maxlen=160)
+    address_lines = simpleSplit(HOSPITAL_DEFAULTS["address"], "Helvetica", 9, 352)
+    if len(address_lines) > 2:
+        raise ValueError("Hospital address does not fit in the two-line header")
+    pdf.setFillColor(INK)
+    pdf.setFont("Helvetica", 9)
+    for i, text in enumerate(address_lines):
+        pdf.drawString(207, 804 - i * 10.35, text)
     label(pdf, "GSTIN:", 165, 779, 8.5, True, MUTED)
-    field(pdf, "Hospital_GSTIN", 207, 775, 352, 13, 9, maxlen=15)
+    pdf.setFillColor(INK)
+    pdf.setFont("Helvetica", 9)
+    pdf.drawString(207, 779, HOSPITAL_DEFAULTS["gstin"])
     label(pdf, "Drug License Nos:", 165, 764, 8.5, True, MUTED)
-    field(pdf, "Hospital_Drug_Licenses", 247, 760, 312, 13, 8.5, maxlen=45)
+    pdf.setFont("Helvetica", 8.5)
+    licenses = HOSPITAL_DEFAULTS["drugLicense1"] + " / " + HOSPITAL_DEFAULTS["drugLicense2"]
+    if pdf.stringWidth(licenses, "Helvetica", 8.5) > PAGE_W - 40 - 247:
+        raise ValueError("Drug license numbers do not fit in the header")
+    pdf.drawString(247, 764, licenses)
     line(pdf, 35, 758, PAGE_W - 35, 758, accent, 1)
 
     pdf.setFillColor(ORANGE)
