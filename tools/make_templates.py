@@ -1,6 +1,6 @@
-"""Generate RxPx pharmacy and investigation invoice templates with claim fields.
+"""Generate blank RxPx pharmacy and investigation bills with hospital details.
 
-Run this before `tools/make_assets.py` after changing the invoice layout.
+Run this before `tools/make_assets.py` after changing the bill layout.
 Needs ReportLab.
 """
 from pathlib import Path
@@ -56,12 +56,12 @@ def section(pdf, text, x, y, width, color):
     label(pdf, text, x + 7, y, 8, True, colors.white)
 
 
-def make_invoice(filename, title, type_label, accent):
+def make_bill(filename, title, type_label, accent):
     path = TEMPLATES / filename
     pdf = canvas.Canvas(str(path), pagesize=A4, pageCompression=1)
     pdf.setTitle("RxPx Hospitals " + title)
     pdf.setAuthor("RxPx Hospitals")
-    pdf.setSubject("Blank hospital invoice template with default hospital details")
+    pdf.setSubject("Blank patient bill template with default hospital details")
 
     pdf.setStrokeColor(accent)
     pdf.setLineWidth(1.2)
@@ -186,8 +186,8 @@ def main():
     if not LOGO.is_file():
         raise SystemExit(f"Required logo file is missing: {LOGO}")
     TEMPLATES.mkdir(exist_ok=True)
-    make_invoice("RxPx_Hospitals_Pharmacy_Bill.pdf", "Pharmacy Invoice", "Medicine / Particulars", ORANGE)
-    make_invoice("RxPx_Hospitals_Lab_Bill.pdf", "Investigation Invoice", "Test / Procedure", ORANGE)
+    make_bill("RxPx_Hospitals_Pharmacy_Bill.pdf", "Pharmacy Bill", "Medicine / Particulars", ORANGE)
+    make_bill("RxPx_Hospitals_Lab_Bill.pdf", "Investigation Bill", "Test / Procedure", ORANGE)
 
 
 if __name__ == "__main__":
