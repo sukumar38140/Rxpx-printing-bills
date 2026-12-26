@@ -84,7 +84,6 @@ h2{font-size:18px;line-height:1.3;margin:0 0 12px;font-weight:700}
 .field:last-child{margin-bottom:0}
 label,legend{display:block;font-size:14px;font-weight:700;margin:0 0 6px;padding:0}
 .input{display:block;width:100%;height:48px;padding:0 12px;border:1px solid var(--field);border-radius:6px;background:#fff;font-size:16px;appearance:none;-webkit-appearance:none}
-.default-value{margin:0;min-height:24px;padding:12px;border:1px solid var(--field);border-radius:6px;background:#fff;overflow-wrap:anywhere}
 select.input{padding-right:30px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23171A1C' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 11px center}
 .input::placeholder{color:#7C848A}
 .input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--orange)}
@@ -222,7 +221,7 @@ body.has-overlay{overflow:hidden}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="8.25" width="19" height="7.5" rx="3.75" transform="rotate(-45 12 12)"/><path d="M8.7 8.7l6.6 6.6"/></svg>
           Pharmacy bill
         </span>
-        <span class="choice-sub">Blank patient bill with hospital details</span>
+        <span class="choice-sub">Editable patient bill with hospital defaults</span>
       </button>
       <button type="button" class="choice-card" data-start="lab">
         <span class="thumb" id="thumb-lab"></span>
@@ -230,7 +229,7 @@ body.has-overlay{overflow:hidden}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.3L4.9 18.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.6-2.8L14 9.3V3M7.3 15h9.4"/></svg>
           Investigation bill
         </span>
-        <span class="choice-sub">Blank patient bill with hospital details</span>
+        <span class="choice-sub">Editable patient bill with hospital defaults</span>
       </button>
     </div>
   </section>
@@ -251,26 +250,26 @@ body.has-overlay{overflow:hidden}
       <section class="block" aria-labelledby="hHospital">
         <h2 id="hHospital">Hospital details</h2>
         <div class="field">
-          <label>Hospital address</label>
-          <p id="hospitalAddress" class="default-value"></p>
-        </div>
-        <div class="field">
-          <label>GSTIN</label>
-          <p id="hospitalGstin" class="default-value"></p>
+          <label for="hospitalAddress">Hospital address</label>
+          <input id="hospitalAddress" class="input" data-pdf="Hospital_Address" maxlength="160" autocomplete="off">
         </div>
         <div class="row-2">
           <div class="field">
-            <label>Drug License 1</label>
-            <p id="hospitalDrugLicense1" class="default-value"></p>
+            <label for="hospitalGstin">GSTIN</label>
+            <input id="hospitalGstin" class="input" data-pdf="Hospital_GSTIN" maxlength="15" autocomplete="off">
           </div>
           <div class="field">
-            <label>Drug License 2</label>
-            <p id="hospitalDrugLicense2" class="default-value"></p>
+            <label for="hospitalDrugLicense1">Drug License 1</label>
+            <input id="hospitalDrugLicense1" class="input" maxlength="24" autocomplete="off">
           </div>
+        </div>
+        <div class="field">
+          <label for="hospitalDrugLicense2">Drug License 2</label>
+          <input id="hospitalDrugLicense2" class="input" maxlength="24" autocomplete="off">
         </div>
       </section>
 
-      <section class="block" aria-labelledby="hPatient" hidden>
+      <section class="block" aria-labelledby="hPatient">
         <h2 id="hPatient">Patient &amp; encounter</h2>
         <div class="field">
           <label for="patientName">Patient name</label>
@@ -327,18 +326,18 @@ body.has-overlay{overflow:hidden}
         </div>
       </section>
 
-      <section class="block" aria-labelledby="hBill" hidden>
+      <section class="block" aria-labelledby="hBill">
         <h2 id="hBill">Bill</h2>
         <div class="row-2">
           <div class="field">
             <label for="billNo">Bill number</label>
-            <input id="billNo" class="input" data-pdf="Bill_No" required autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next">
+            <input id="billNo" class="input" data-pdf="Bill_No" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next">
             <p class="hint" id="billNoHint"></p>
           </div>
           <div class="field">
             <label for="billDate">Date and time</label>
             <div class="joined">
-              <input id="billDate" class="input" type="datetime-local" data-pdf="Date_Time" required>
+              <input id="billDate" class="input" type="datetime-local" data-pdf="Date_Time">
               <button type="button" id="nowBtn" class="btn btn-side">Now</button>
             </div>
           </div>
@@ -349,7 +348,7 @@ body.has-overlay{overflow:hidden}
         </div>
       </section>
 
-      <section class="block" aria-labelledby="hInsurance" hidden>
+      <section class="block" aria-labelledby="hInsurance">
         <h2 id="hInsurance">Insurance / claim details</h2>
         <div class="field">
           <label for="insurer">Insurer / TPA</label>
@@ -371,7 +370,7 @@ body.has-overlay{overflow:hidden}
         </div>
       </section>
 
-      <section class="block" aria-labelledby="hItems" hidden>
+      <section class="block" aria-labelledby="hItems">
         <div class="block-head"><h2 id="hItems">Items</h2><span id="rowCount" class="count"></span></div>
         <div id="items" class="items items-pharmacy">
           <div class="items-head" id="itemsHead" aria-hidden="true"></div>
@@ -381,7 +380,7 @@ body.has-overlay{overflow:hidden}
         <p class="hint" id="itemsHint"></p>
       </section>
 
-      <section class="block total" aria-label="Bill summary" hidden>
+      <section class="block total" aria-label="Bill summary">
         <label for="total" class="total-label">Total (Rs.)</label>
         <input id="total" class="input total-input" data-pdf="Total_Amount" inputmode="decimal" autocomplete="off" enterkeyhint="done">
         <div class="summary-row">
@@ -401,7 +400,7 @@ body.has-overlay{overflow:hidden}
         <p class="amount-words" id="amountWords"></p>
       </section>
 
-      <p class="privacy">The bill preview and PDF contain the hospital address, GSTIN and drug licence details. Other bill fields are left blank.</p>
+      <p class="privacy">Hospital details are prefilled. Edit any field; patient, claim, item and payment details are optional.</p>
 
       <div class="actions">
         <p class="status" role="status" aria-live="polite"></p>
@@ -475,7 +474,6 @@ body.has-overlay{overflow:hidden}
     pharmacy: { label: "Pharmacy", itemsTitle: "Medicines / charges", noun: "item", Noun: "Item", placeholder: "e.g. Paracetamol 650 mg tablet", hasQty: true },
     lab:      { label: "Investigation", itemsTitle: "Tests / procedures", noun: "test", Noun: "Test", placeholder: "e.g. Complete blood picture (CBP)", hasQty: true }
   };
-  var HOSPITAL_DEFAULTS = __HOSPITAL_DEFAULTS__;
   var COLS = { code: "Code", desc: "Description", qty: "Quantity", price: "Unit_Price", amount: "Amount" };
   var HEAD_LABELS = { Patient_Name: "patient name", Age: "age", Gender: "gender", Phone_Number: "phone number", Bill_No: "bill number", Date_Time: "date and time", Total_Amount: "total", MR_No: "MR number", OPIP_No: "OP / IP number", Patient_Address: "patient address", Doctor_Name: "doctor name", Specialty: "specialty", Hospital_Address: "hospital address", Hospital_GSTIN: "hospital GSTIN", Hospital_Drug_Licenses: "hospital drug license numbers", Insurer: "insurer / TPA", Policy_No: "policy number", Member_ID: "member ID", Claim_No: "claim number", Payment_Mode: "payment mode", Discount_Amount: "discount", Paid_Amount: "paid amount", Amount_In_Words: "amount in words" };
 
@@ -540,14 +538,14 @@ body.has-overlay{overflow:hidden}
   var state = {
     type: "pharmacy",
     hospital: {
-      address: HOSPITAL_DEFAULTS.address,
-      gstin: HOSPITAL_DEFAULTS.gstin,
-      drugLicense1: HOSPITAL_DEFAULTS.drugLicense1,
-      drugLicense2: HOSPITAL_DEFAULTS.drugLicense2
+      address: "4-11-80-1, Ambakpalli Road, near Old Bus Stand (beside HDFC Bank), Bakarapuram, Islampuram, Pulivendula, AP 516390",
+      gstin: "37CCEPB0323D1ZF",
+      drugLicense1: "RLF21AP2025003689",
+      drugLicense2: "RLF20AP2025003695"
     },
     patient: { name: "", ageNum: "", ageUnit: "Years", gender: "", phone: "", mrNo: "", opipNo: "", address: "", doctor: "", specialty: "" },
     insurance: { insurer: "", policyNo: "", memberId: "", claimNo: "" },
-    bill: { no: "", noEdited: false, date: "", dateEdited: false },
+    bill: { no: "", noEdited: false, date: nowLocal(), dateEdited: false },
     paymentMode: "",
     items: { pharmacy: [blankItem()], lab: [blankItem()] },
     totals: { pharmacy: { manual: false, value: "" }, lab: { manual: false, value: "" } },
@@ -723,6 +721,7 @@ body.has-overlay{overflow:hidden}
   }
   function billValues(type) {
     var p = state.patient, h = state.hospital, ins = state.insurance, b = state.bill, rows = [];
+    var drugLicenses = [h.drugLicense1, h.drugLicense2].map(function (value) { return String(value || "").trim(); }).filter(Boolean).join(" / ");
     state.items[type].forEach(function (it, idx) {
       if (!hasContent(it)) return;
       rows.push({ idx: idx, Code: clean(it.code), Description: clean(it.desc), Quantity: clean(it.qty), Unit_Price: clean(money(it.price)), Amount: clean(money(it.amount)) });
@@ -736,7 +735,7 @@ body.has-overlay{overflow:hidden}
     var hasTotal = !!String(total).trim();
     return {
       head: {
-        Hospital_Address: clean(h.address), Hospital_GSTIN: clean(h.gstin), Hospital_Drug_Licenses: clean(h.drugLicense1 + " / " + h.drugLicense2),
+        Hospital_Address: clean(h.address), Hospital_GSTIN: clean(h.gstin), Hospital_Drug_Licenses: clean(drugLicenses),
         Patient_Name: clean(p.name), Age: clean(ageText()), Gender: clean(p.gender), Phone_Number: clean(p.phone),
         MR_No: clean(p.mrNo), OPIP_No: clean(p.opipNo), Patient_Address: clean(p.address), Doctor_Name: clean(p.doctor), Specialty: clean(p.specialty),
         Bill_No: clean(b.no), Date_Time: clean(dateText(b.date)), Payment_Mode: clean(state.paymentMode),
@@ -866,10 +865,10 @@ body.has-overlay{overflow:hidden}
     });
   }
   function syncInputs() {
-    $("#hospitalAddress").textContent = state.hospital.address;
-    $("#hospitalGstin").textContent = state.hospital.gstin;
-    $("#hospitalDrugLicense1").textContent = state.hospital.drugLicense1;
-    $("#hospitalDrugLicense2").textContent = state.hospital.drugLicense2;
+    $("#hospitalAddress").value = state.hospital.address;
+    $("#hospitalGstin").value = state.hospital.gstin;
+    $("#hospitalDrugLicense1").value = state.hospital.drugLicense1;
+    $("#hospitalDrugLicense2").value = state.hospital.drugLicense2;
     $("#patientName").value = state.patient.name;
     $("#ageNum").value = state.patient.ageNum;
     $("#ageUnit").value = state.patient.ageUnit;
@@ -1133,6 +1132,10 @@ body.has-overlay{overflow:hidden}
     $(sel).addEventListener("input", function (e) { fn(e.target.value); touched(); render(); });
   }
   function wire() {
+    bind("#hospitalAddress", function (v) { state.hospital.address = v; });
+    bind("#hospitalGstin", function (v) { state.hospital.gstin = v; });
+    bind("#hospitalDrugLicense1", function (v) { state.hospital.drugLicense1 = v; });
+    bind("#hospitalDrugLicense2", function (v) { state.hospital.drugLicense2 = v; });
     bind("#patientName", function (v) { state.patient.name = v; });
     bind("#phone", function (v) { state.patient.phone = v; });
     bind("#mrNo", function (v) { state.patient.mrNo = v; });

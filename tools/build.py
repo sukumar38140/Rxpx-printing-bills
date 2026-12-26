@@ -7,7 +7,6 @@ and can be opened straight from disk or uploaded to any web host.
 Run `npm install` once first. Regenerate the PDFs and preview assets before this if a layout changed.
 """
 import base64
-import json
 import re
 import textwrap
 from pathlib import Path
@@ -22,7 +21,6 @@ def b64(path: Path, width: int = 160) -> str:
 
 def main() -> None:
     html = (ROOT / "src" / "app.html").read_text(encoding="utf-8")
-    hospital_defaults = json.loads((ROOT / "tools" / "hospital_defaults.json").read_text(encoding="utf-8"))
     pdflib_path = ROOT / "node_modules" / "pdf-lib" / "dist" / "pdf-lib.min.js"
     if not pdflib_path.exists():
         raise SystemExit("pdf-lib is missing: run `npm install` first.")
@@ -34,7 +32,6 @@ def main() -> None:
         "__BG_PHARMACY__": (ROOT / "assets" / "pharmacy_bg.svg").read_text(encoding="utf-8"),
         "__BG_LAB__": (ROOT / "assets" / "lab_bg.svg").read_text(encoding="utf-8"),
         "__LOGO__": b64(ROOT / "assets" / "logo.png"),
-        "__HOSPITAL_DEFAULTS__": json.dumps(hospital_defaults, ensure_ascii=True),
         "__PDFLIB__": pdflib,
     }
     placeholders = set(re.findall(r"__[A-Z][A-Z0-9_]*__", html))

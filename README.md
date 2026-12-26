@@ -1,6 +1,6 @@
 # RxPx-Billing-Form
 
-Patient bill maker for RxPx Hospitals. Choose a **Pharmacy bill** or **Investigation bill**, then preview, print or download a blank bill with the hospital's default address, GSTIN and drug licences. It is a single HTML file that works offline on a computer or a phone.
+Patient bill maker for RxPx Hospitals. Choose a **Pharmacy bill** or **Investigation bill**, fill in the editable bill details, then preview, print or download. Hospital address, GSTIN and drug licences are prefilled and editable. It is a single HTML file that works offline on a computer or a phone.
 
 ## Use it
 
@@ -9,10 +9,8 @@ Open `index.html` in Chrome, or upload it to any web host (no server code needed
 On Vercel, import this repo and deploy with the default settings. `vercel.json` skips the install and build steps, and `.vercelignore` publishes only `index.html`. Python is only used on your own computer, to rebuild `index.html` after changing a bill (see below).
 
 1. Choose **Pharmacy bill** or **Investigation bill**.
-2. The hospital address, GSTIN and drug licence numbers are filled in by default. No patient, claim, item or payment details are required.
+2. The full form is editable. Hospital address, GSTIN and drug licence numbers are filled in by default; patient, claim, item and payment fields are optional.
 3. Use **Preview bill**, **Open PDF**, **Save as PDF** or **Print bill**. Print on A4 at 100% scale.
-
-Only the hospital details are pre-filled. Other fields and item rows in the bill templates remain blank for completion outside this app if needed.
 
 ## What's in the repo
 
@@ -23,7 +21,6 @@ Only the hospital details are pre-filled. Other fields and item rows in the bill
 | `templates/` | The two patient bill PDFs |
 | `assets/` | Drawings of the blank bills and the logo, used for the preview and printing |
 | `tools/` | Scripts that remake `assets/` and build `index.html` |
-| `tools/hospital_defaults.json` | Default hospital address, GSTIN and drug licences shared by the app and PDFs |
 
 ## How it works
 
@@ -35,7 +32,6 @@ Only the hospital details are pre-filled. Other fields and item rows in the bill
 ## Change a bill
 
 Edit `tools/make_templates.py` to change the bill layout, then regenerate the PDFs and preview assets:
-Edit `tools/hospital_defaults.json` to change the default hospital details.
 
 ```
 npm install                      # gets pdf-lib
