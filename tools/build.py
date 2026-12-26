@@ -34,6 +34,10 @@ def main() -> None:
         "__LOGO__": b64(ROOT / "assets" / "logo.png"),
         "__PDFLIB__": pdflib,
     }
+    placeholders = set(re.findall(r"__[A-Z][A-Z0-9_]*__", html))
+    unknown = placeholders - set(parts)
+    if unknown:
+        raise SystemExit("Unknown template placeholders: " + ", ".join(sorted(unknown)))
     for key, value in parts.items():
         if html.count(key) != 1:
             raise SystemExit(f"src/app.html should contain {key} exactly once")

@@ -61,24 +61,23 @@ def make_invoice(filename, title, type_label, accent):
     pdf = canvas.Canvas(str(path), pagesize=A4, pageCompression=1)
     pdf.setTitle("RxPx Hospitals " + title)
     pdf.setAuthor("RxPx Hospitals")
-    pdf.setSubject("Itemized invoice with insurance and claim reference fields")
+    pdf.setSubject("Blank hospital invoice template with default hospital details")
 
     pdf.setStrokeColor(accent)
     pdf.setLineWidth(1.2)
     pdf.roundRect(24, 24, PAGE_W - 48, PAGE_H - 48, 10, fill=0, stroke=1)
-    if LOGO.exists():
-        logo = ImageReader(str(LOGO))
-        iw, ih = logo.getSize()
-        width, height = 100, 46
-        scale = min(width / iw, height / ih)
-        pdf.drawImage(logo, 36, 786, iw * scale, ih * scale, mask="auto")
+    logo = ImageReader(str(LOGO))
+    iw, ih = logo.getSize()
+    width, height = 120, 46
+    scale = min(width / iw, height / ih)
+    pdf.drawImage(logo, 36, 776, iw * scale, ih * scale, mask="auto")
 
-    label(pdf, "Hospital address:", 150, 800, 8, True, MUTED)
-    field(pdf, "Hospital_Address", 218, 796, 195, 13, maxlen=100)
-    label(pdf, "Phone:", 422, 800, 8, True, MUTED)
-    field(pdf, "Hospital_Phone", 455, 796, 104, 13, maxlen=20)
-    label(pdf, "GSTIN / Registration No:", 150, 780, 8, True, MUTED)
-    field(pdf, "Hospital_Reg_No", 252, 776, 141, 13, maxlen=30)
+    label(pdf, "Address:", 165, 804, 8.5, True, MUTED)
+    field(pdf, "Hospital_Address", 207, 791, 352, 22, 9, maxlen=160)
+    label(pdf, "GSTIN:", 165, 779, 8.5, True, MUTED)
+    field(pdf, "Hospital_GSTIN", 207, 775, 352, 13, 9, maxlen=15)
+    label(pdf, "Drug License Nos:", 165, 764, 8.5, True, MUTED)
+    field(pdf, "Hospital_Drug_Licenses", 247, 760, 312, 13, 8.5, maxlen=45)
     line(pdf, 35, 758, PAGE_W - 35, 758, accent, 1)
 
     pdf.setFillColor(ORANGE)
@@ -184,6 +183,8 @@ def make_invoice(filename, title, type_label, accent):
 
 
 def main():
+    if not LOGO.is_file():
+        raise SystemExit(f"Required logo file is missing: {LOGO}")
     TEMPLATES.mkdir(exist_ok=True)
     make_invoice("RxPx_Hospitals_Pharmacy_Bill.pdf", "Pharmacy Invoice", "Medicine / Particulars", ORANGE)
     make_invoice("RxPx_Hospitals_Lab_Bill.pdf", "Investigation Invoice", "Test / Procedure", ORANGE)
