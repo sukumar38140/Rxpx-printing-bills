@@ -5,6 +5,7 @@ Needs ReportLab.
 """
 from pathlib import Path
 
+from PIL import Image
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader
@@ -66,7 +67,10 @@ def make_bill(filename, title, type_label, accent):
     pdf.setStrokeColor(accent)
     pdf.setLineWidth(1.2)
     pdf.roundRect(24, 24, PAGE_W - 48, PAGE_H - 48, 10, fill=0, stroke=1)
-    logo = ImageReader(str(LOGO))
+    logo_image = Image.open(LOGO).convert("RGBA")
+    white_background = Image.new("RGBA", logo_image.size, (255, 255, 255, 255))
+    white_background.alpha_composite(logo_image)
+    logo = ImageReader(white_background.convert("RGB"))
     iw, ih = logo.getSize()
     width, height = 120, 46
     scale = min(width / iw, height / ih)
