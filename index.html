@@ -183,12 +183,22 @@ svg.sheet{display:block;width:100%;height:auto;aspect-ratio:595.276/841.89;backg
 
 /* ----- Full-screen preview ----- */
 .overlay{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--desk)}
-.overlay-top{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--paper);border-bottom:1px solid var(--line)}
-.overlay-top h2{margin:0;font-size:17px}
-.overlay-body{flex:1;overflow:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.overlay-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:64px;padding:max(8px,env(safe-area-inset-top)) 16px 8px;background:var(--paper);border-bottom:1px solid var(--line)}
+.overlay-top h2{margin:0;font-size:20px;text-align:center;white-space:nowrap}
+.overlay-back{justify-self:start;border:0;background:none;padding:8px 0;color:var(--ink);font-size:17px;cursor:pointer}
+.overlay-back:focus-visible,.overlay-close:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.overlay-close{justify-self:end;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer}
+.overlay-close svg{width:28px;height:28px}
+.overlay-body{position:relative;flex:1;overflow:auto;padding:78px 16px 16px;-webkit-overflow-scrolling:touch}
 .overlay-body .paper{max-width:900px}
+.page-count{position:absolute;top:16px;left:50%;z-index:2;transform:translateX(-50%);padding:7px 16px;border-radius:999px;background:#fff;color:#2F80ED;font-size:18px;font-weight:700;box-shadow:0 2px 10px rgba(23,26,28,.12)}
 .overlay-bar{padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
 .overlay-bar>*{max-width:900px;margin-left:auto;margin-right:auto}
+.overlay-actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.overlay-share{display:grid;place-items:center;width:48px;height:48px;border:0;background:none;color:#2F80ED;cursor:pointer}
+.overlay-share svg{width:30px;height:30px}
+.overlay-next{width:min(68%,380px);height:52px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);font-size:20px;font-weight:700;cursor:pointer}
+.overlay-next:focus-visible,.overlay-share:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 body.has-overlay{overflow:hidden}
 
 .load-error{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;padding:12px 16px;border:1px solid var(--error);border-radius:8px;background:var(--error-tint);color:var(--error);font-weight:600}
@@ -425,17 +435,24 @@ body.has-overlay{overflow:hidden}
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle" hidden>
   <div class="overlay-top">
-    <button type="button" class="btn btn-quiet" id="ovBack" data-act="back">Back to edit</button>
-    <h2 id="ovTitle">Preview</h2>
+    <button type="button" class="overlay-back" id="ovBack" data-act="back">Back</button>
+    <h2 id="ovTitle">Document Print</h2>
+    <button type="button" class="overlay-close" aria-label="Close print preview" data-act="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+    </button>
   </div>
-  <div class="overlay-body"><div class="paper" id="overlayPaper"></div></div>
+  <div class="overlay-body">
+    <div class="page-count" aria-label="Page 1 of 1">1 of 1</div>
+    <div class="paper" id="overlayPaper"></div>
+  </div>
   <div class="overlay-bar">
     <p class="status" role="status" aria-live="polite"></p>
     <p class="warn" aria-live="polite"></p>
-    <div class="actions-row">
-      <button type="button" class="btn" data-act="open">Open PDF</button>
-      <button type="button" class="btn" data-act="save">Save as PDF</button>
-      <button type="button" class="btn btn-primary" data-act="print">Print bill</button>
+    <div class="overlay-actions">
+      <button type="button" class="overlay-share" aria-label="Share PDF" data-act="share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 10v9h14v-9"/></svg>
+      </button>
+      <button type="button" class="overlay-next" data-act="next">Next</button>
     </div>
   </div>
 </div>
@@ -4245,6 +4262,23 @@ BwO90HHSAUsI0RabSwQbeP3gF7tc/ldaaOzE1W18wuthqMmyTkqLb4S+Ejvc0D/ewhO/8Q+4ZUf8Utfk
       failed(err);
     } finally { busy(false); }
   }
+  async function sharePdf() {
+    if (!ready()) return;
+    busy(true);
+    try {
+      var bytes = await buildPdf(state.type), name = fileName();
+      var file = new File([bytes], name, { type: "application/pdf" });
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        await navigator.share({ files: [file], title: name });
+        say("Bill shared.", "ok");
+      } else {
+        downloadUrl(URL.createObjectURL(file), name);
+        say("Saved " + name, "ok");
+      }
+    } catch (err) {
+      if (err && err.name !== "AbortError") failed(err);
+    } finally { busy(false); }
+  }
   function chooseBill(type) {
     setType(type);
     $("#start").hidden = true;
@@ -4323,6 +4357,8 @@ BwO90HHSAUsI0RabSwQbeP3gF7tc/ldaaOzE1W18wuthqMmyTkqLb4S+Ejvc0D/ewhO/8Q+4ZUf8Utfk
       var act = b.dataset.act;
       if (act === "preview") openPreview();
       else if (act === "back") closePreview();
+      else if (act === "next") openPdf();
+      else if (act === "share") sharePdf();
       else if (act === "print") printBill();
       else if (act === "open") openPdf();
       else if (act === "save") savePdf();
